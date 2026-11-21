@@ -1,0 +1,134 @@
+rules_version = '2';
+
+// ===== قواعد أمان قاعدة البيانات — مكتبي الإداري الرقمي =====
+// المبدأ: كل إدارية لا ترى ولا تعدّل إلا بياناتها تحت users/{uid الخاص بها}.
+// المشرفة تقرأ وتعدّل بيانات الحساب والاشتراك فقط، ولا تصل إلى الملفات أو التقارير.
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() { return request.auth != null; }
+    function isOwner(uid) { return signedIn() && request.auth.uid == uid; }
+    function profile(uid) { return get(/databases/$(database)/documents/users/$(uid)).data; }
+    function isAdmin() {
+      return signedIn()
+        && exists(/databases/$(database)/documents/users/$(request.auth.uid))
+        && profile(request.auth.uid).role == 'admin';
+    }
+    function isActive(uid) { return profile(uid).status == 'active'; }
+    function changed() { return request.resource.data.diff(resource.data).affectedKeys(); }
+    function str(v, max) { return v is string && v.size() <= max; }
+    function optStr(v, max) { return v == null || str(v, max); }
+    function sections() {
+      return ['admin-files','reports','initiatives','safety','parents','supervision','forms','evidence',
+              'madrasati','noor','office','transport','volunteer','health','absence','meetings'];
+    }
+
+    // ---------- الحسابات ----------
+    match /users/{uid} {
+      allow read: if isOwner(uid) || isAdmin();
+
+      // إنشاء الحساب: تبدأ كل إدارية بخطة مجانية وصلاحية مستخدمة عادية فقط
+      allow create: if isOwner(uid)
+        && request.resource.data.keys().hasOnly(['name','email','role','plan','status','subscriptionEnd','storageUsed','createdAt','lastLogin'])
+        && str(request.resource.data.name, 80) && request.resource.data.name.size() > 0
+        && request.resource.data.email == request.auth.token.email
+        && request.resource.data.role == 'user'
+        && request.resource.data.plan == 'free'
+        && request.resource.data.status == 'active'
+        && request.resource.data.subscriptionEnd == null
+        && request.resource.data.storageUsed == 0;
+
+      // صاحبة الحساب: تعدّل اسمها وعدّاد المساحة ووقت الدخول فقط (لا تستطيع ترقية نفسها)
+      // المشرفة: تعدّل الخطة والحالة وتاريخ الانتهاء فقط
+      allow update: if (
+          isOwner(uid)
+          && changed().hasOnly(['name','storageUsed','lastLogin'])
+          && str(request.resource.data.name, 80) && request.resource.data.name.size() > 0
+          && request.resource.data.storageUsed is number
+        ) || (
+          isAdmin()
+          && changed().hasOnly(['plan','status','subscriptionEnd'])
+          && request.resource.data.plan in ['free','monthly','yearly']
+          && request.resource.data.status in ['active','suspended']
+          && (request.resource.data.subscriptionEnd == null || request.resource.data.subscriptionEnd is number)
+        );
+
+      // لا يُحذف أي حساب من التطبيق (حماية من الحذف الخاطئ)
+      allow delete: if false;
+
+      // ---------- الملفات ----------
+      match /files/{fileId} {
+        function validFile() {
+          let d = request.resource.data;
+          return d.keys().hasOnly(['name','size','contentType','storagePath','chunks','deleted','archived','section','folderId','year','note','createdAt','updatedAt','deletedAt'])
+            && str(d.name, 255) && d.name.size() > 0
+            && d.name.matches('(?i).+[.](pdf|doc|docx|rtf|odt|xls|xlsx|csv|ods|jpg|jpeg|png|gif|webp|heic|heif|bmp)$')
+            && d.chunks is int && d.chunks >= 1 && d.chunks <= 8
+            && d['size'] is int && d['size'] > 0 && d['size'] <= 5 * 1024 * 1024
+            && d.storagePath is string
+            && d.storagePath.matches('users/' + uid + '/files/' + fileId + '/.+')
+            && d.section in sections()
+            && d.deleted is bool && d.archived is bool
+            && optStr(d.folderId, 64) && optStr(d.year, 10) && optStr(d.note, 300);
+        }
+        allow read: if isOwner(uid);
+        allow create: if isOwner(uid) && isActive(uid) && validFile();
+        allow update: if isOwner(uid) && validFile()
+          && request.resource.data.storagePath == resource.data.storagePath
+          && request.resource.data['size'] == resource.data['size'];
+        allow delete: if isOwner(uid);
+
+        // أجزاء محتوى الملف (كل جزء حتى 700 ك.ب تقريباً)
+        match /chunks/{chunkId} {
+          allow read, delete: if isOwner(uid);
+          allow create: if isOwner(uid) && isActive(uid)
+            && request.resource.data.keys().hasOnly(['i','data'])
+            && request.resource.data.i is int && request.resource.data.i >= 0 && request.resource.data.i < 8
+            && request.resource.data.data is bytes
+            && request.resource.data.data.size() <= 720 * 1024;
+          allow update: if false;
+        }
+      }
+
+      // ---------- المجلدات ----------
+      match /folders/{folderId} {
+        function validFolder() {
+          let d = request.resource.data;
+          return d.keys().hasOnly(['name','section','parentId','createdAt'])
+            && str(d.name, 150) && d.name.size() > 0
+            && str(d.section, 30) && optStr(d.parentId, 64);
+        }
+        allow read, delete: if isOwner(uid);
+        allow create: if isOwner(uid) && isActive(uid) && validFolder();
+        allow update: if isOwner(uid) && validFolder();
+      }
+
+      // ---------- التقارير المكتوبة ----------
+      match /reports/{reportId} {
+        function validReport() {
+          let d = request.resource.data;
+          return d.keys().hasOnly(['title','rtype','date','year','school','content','section','folderId','deleted','archived','deletedAt','createdAt','updatedAt'])
+            && str(d.title, 150) && d.title.size() > 0
+            && d.rtype in ['daily','weekly','monthly']
+            && (!('section' in d) || d.section in sections())
+            && str(d.content, 20000)
+            && optStr(d.school, 120) && optStr(d.folderId, 64);
+        }
+        allow read, delete: if isOwner(uid);
+        allow create: if isOwner(uid) && isActive(uid) && validReport();
+        allow update: if isOwner(uid) && validReport();
+      }
+    }
+
+    // ---------- إعدادات الخطط (تقرؤها كل مستخدمة، تعدّلها المشرفة فقط) ----------
+    match /config/settings {
+      allow read: if signedIn();
+      allow write: if isAdmin();
+    }
+
+    // أي مسار آخر مغلق
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

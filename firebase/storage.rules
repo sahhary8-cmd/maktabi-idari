@@ -1,0 +1,30 @@
+rules_version = '2';
+
+// ===== قواعد أمان التخزين — مكتبي الإداري الرقمي =====
+// كل ملف محفوظ في المسار: users/{uid}/files/{fileId}/{اسم الملف}
+// لا يقرأ الملف أو يرفعه أو يحذفه إلا صاحبة الحساب نفسها.
+service firebase.storage {
+  match /b/{bucket}/o {
+
+    match /users/{uid}/files/{fileId}/{fileName} {
+      function isOwner() { return request.auth != null && request.auth.uid == uid; }
+      function allowedType() {
+        // الأنواع المسموحة: PDF، Word، Excel، CSV، الصور
+        return fileName.matches('(?i).+\\.(pdf|doc|docx|rtf|odt|xls|xlsx|csv|ods|jpg|jpeg|png|gif|webp|heic|heif|bmp)$');
+      }
+
+      allow read: if isOwner();
+      allow create: if isOwner()
+        && request.resource.size > 0
+        && request.resource.size <= 20 * 1024 * 1024
+        && allowedType();
+      allow update: if false;   // الملف لا يُستبدل؛ يُرفع ملف جديد بدلاً منه
+      allow delete: if isOwner();
+    }
+
+    // أي مسار آخر مغلق تماماً
+    match /{allPaths=**} {
+      allow read, write: if false;
+    }
+  }
+}

@@ -1,0 +1,7 @@
+[
+  {
+    "origin": ["https://maktabi-idari.web.app", "https://maktabi-idari.firebaseapp.com"],
+    "method": ["GET"],
+    "maxAgeSeconds": 3600
+  }
+]
