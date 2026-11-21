@@ -55,7 +55,7 @@ export function createDemoStore() {
 
     async ensureProfile(user, name) {
       if (!users[user.uid]) {
-        users[user.uid] = { name: name || user.email.split("@")[0], email: user.email, role: "user", plan: "free", status: "active", subscriptionEnd: null, storageUsed: 0, createdAt: Date.now(), lastLogin: Date.now() };
+        users[user.uid] = { name: name || user.email.split("@")[0], email: user.email, role: "user", plan: "free", status: "pending", subscriptionEnd: null, storageUsed: 0, createdAt: Date.now(), lastLogin: Date.now() };
       }
       users[user.uid].lastLogin = Date.now();
       return { uid: user.uid, ...users[user.uid] };

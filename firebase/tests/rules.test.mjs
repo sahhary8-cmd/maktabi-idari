@@ -64,10 +64,11 @@ test("7) الإدارية لا تستطيع ترقية نفسها أو جعل ن
   await assertFails(updateDoc(doc(noura().firestore(), "users/noura"), { role: "admin" }));
   await assertSucceeds(updateDoc(doc(noura().firestore(), "users/noura"), { name: "نورة" }));
 });
-test("8) التسجيل الجديد يبدأ بخطة مجانية فقط", async () => {
+test("8) التسجيل الجديد يبدأ «بانتظار التفعيل» وبخطة مجانية فقط", async () => {
   const neu = as("neu", "neu@x.sa").firestore();
-  await assertFails(setDoc(doc(neu, "users/neu"), { ...PROFILE("neu@x.sa"), role: "admin" }));
-  await assertSucceeds(setDoc(doc(neu, "users/neu"), PROFILE("neu@x.sa")));
+  await assertFails(setDoc(doc(neu, "users/neu"), { ...PROFILE("neu@x.sa"), role: "admin", status: "pending" }));
+  await assertFails(setDoc(doc(neu, "users/neu"), PROFILE("neu@x.sa"))); // لا يمكن البدء كحساب مفعّل
+  await assertSucceeds(setDoc(doc(neu, "users/neu"), { ...PROFILE("neu@x.sa"), status: "pending" }));
 });
 test("9) المشرفة تعدّل الاشتراك لكنها لا ترى الملفات", async () => {
   await assertSucceeds(updateDoc(doc(boss().firestore(), "users/sara"), { plan: "monthly", subscriptionEnd: Date.now() + 864e5 }));

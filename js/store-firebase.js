@@ -54,7 +54,7 @@ export async function createFirebaseStore(config) {
           email: user.email,
           role: "user",
           plan: "free",
-          status: "active",
+          status: "pending", // بانتظار تفعيل المشرفة بعد الدفع
           subscriptionEnd: null,
           storageUsed: 0,
           createdAt: F.serverTimestamp(),

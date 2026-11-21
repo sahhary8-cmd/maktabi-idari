@@ -47,7 +47,7 @@ const FILE_TYPES = {
 const ACCEPT = Object.values(FILE_TYPES).flatMap((t) => t.ext.map((e) => "." + e)).join(",");
 const HARD_MAX_MB = 5; // يطابق الحد في قواعد الأمان (الملفات محفوظة داخل Firestore)
 const DEFAULT_SETTINGS = {
-  launchFree: true,
+  launchFree: false,
   paymentsEnabled: false,
   plans: {
     free: { label: "مجاني", maxFileMB: 5, maxStorageMB: 100, priceSAR: 0 },
@@ -194,7 +194,8 @@ async function boot() {
       await loadAll();
       state.view = "home"; state.section = null; state.folderId = null;
       $("#splash").hidden = true; app.hidden = false;
-      renderShell();
+      if (state.profile.status === "pending" && state.profile.role !== "admin") renderPending();
+      else renderShell();
     } catch (e) {
       console.error(e);
       $("#splash").hidden = true; app.hidden = false;
@@ -261,6 +262,20 @@ function renderAuth(mode) {
     <div class="auth-panel"><div class="auth-card">${form}</div></div></div>`;
 }
 function authMsg(text, kind = "err") { const m = $("#auth-msg"); if (m) m.innerHTML = `<div class="alert ${kind}">${esc(text)}</div>`; }
+
+// ---------------- شاشة انتظار التفعيل ----------------
+function renderPending() {
+  const p = state.profile; const s = state.settings;
+  const info = (s.paymentInfo || "").trim();
+  app.innerHTML = `<div class="auth-panel" style="min-height:100vh"><div class="auth-card" style="max-width:560px">
+    <div style="font-size:48px;text-align:center">⏳</div>
+    <h2 style="text-align:center">حسابك بانتظار التفعيل</h2>
+    <p class="sub" style="text-align:center">أهلاً ${esc(p.name)}، تم إنشاء حسابك بنجاح (${esc(p.email)}).<br>سيُفعَّل حسابك من مشرفة المنصة بعد إتمام الاشتراك.</p>
+    ${info ? `<div class="alert info" style="white-space:pre-wrap;line-height:1.9"><b>طريقة الاشتراك:</b>\n${esc(info)}</div>` : `<div class="alert info">تواصلي مع مشرفة المنصة لإتمام الاشتراك وتفعيل حسابك.</div>`}
+    <button class="btn btn-block" data-action="recheck">🔄 تحقّقي من التفعيل</button>
+    <button class="btn btn-ghost btn-block" style="margin-top:10px" data-action="logout-now">🚪 تسجيل الخروج</button>
+  </div></div>`;
+}
 
 // ---------------- الهيكل الرئيسي ----------------
 function renderShell() {
@@ -559,29 +574,32 @@ async function viewAdmin() {
   const s = state.settings; const now = Date.now();
   const paid = users.filter((u) => u.plan !== "free" && (!u.subscriptionEnd || u.subscriptionEnd > now)).length;
   const susp = users.filter((u) => u.status === "suspended").length;
+  const pend = users.filter((u) => u.status === "pending").length;
   const planOpts = (cur) => Object.entries(s.plans).map(([k, v]) => `<option value="${k}" ${cur === k ? "selected" : ""}>${esc(v.label)}</option>`).join("");
   const toDateInput = (t) => (t ? new Date(t).toISOString().slice(0, 10) : "");
   return `<div class="stats">
       <div class="stat"><div class="stat-num">${users.length}</div><div class="stat-label">حساب مسجّل</div></div>
       <div class="stat"><div class="stat-num">${paid}</div><div class="stat-label">اشتراك مدفوع فعّال</div></div>
+      <div class="stat"><div class="stat-num" style="color:var(--warn)">${pend}</div><div class="stat-label">بانتظار التفعيل</div></div>
       <div class="stat"><div class="stat-num">${susp}</div><div class="stat-label">حساب موقوف</div></div>
       <div class="stat"><div class="stat-num">${fmtSize(users.reduce((a, u) => a + (u.storageUsed || 0), 0))}</div><div class="stat-label">إجمالي التخزين</div></div></div>
     <div class="card"><h3>👥 الحسابات والاشتراكات</h3>
       <p class="hint" style="margin-top:0">لوحة المشرفة تدير الحسابات والاشتراكات فقط — <b>لا يمكنها فتح ملفات أي إدارية</b> حفاظاً على الخصوصية.</p>
       <div class="field"><input class="input" data-input="admin-filter" placeholder="ابحثي بالاسم أو البريد…"></div>
       <div class="table-wrap"><table class="table"><thead><tr><th>الاسم</th><th>البريد</th><th>الخطة</th><th>ينتهي في</th><th>الحالة</th><th>التخزين</th><th>آخر دخول</th><th></th></tr></thead><tbody>
-      ${users.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0)).map((u) => `<tr data-row="${u.uid}" data-search="${esc(norm(u.name + " " + u.email))}">
+      ${users.sort((a, b) => ((b.status === "pending") - (a.status === "pending")) || ((b.createdAt || 0) - (a.createdAt || 0))).map((u) => `<tr data-row="${u.uid}" data-search="${esc(norm(u.name + " " + u.email))}">
         <td><b>${esc(u.name)}</b>${u.role === "admin" ? ' <span class="tag">مشرفة</span>' : ""}</td><td>${esc(u.email)}</td>
         <td><select class="input" style="min-width:110px" data-f="plan">${planOpts(u.plan)}</select></td>
         <td><input class="input" type="date" data-f="end" value="${toDateInput(u.subscriptionEnd)}"></td>
-        <td><select class="input" data-f="status"><option value="active" ${u.status !== "suspended" ? "selected" : ""}>فعّال</option><option value="suspended" ${u.status === "suspended" ? "selected" : ""}>موقوف</option></select></td>
+        <td><select class="input" data-f="status"><option value="pending" ${u.status === "pending" ? "selected" : ""}>⏳ بانتظار التفعيل</option><option value="active" ${u.status === "active" ? "selected" : ""}>✅ فعّال</option><option value="suspended" ${u.status === "suspended" ? "selected" : ""}>⛔ موقوف</option></select></td>
         <td>${fmtSize(u.storageUsed)}</td><td>${fmtDate(u.lastLogin)}</td>
         <td><button class="btn btn-sm" data-action="admin-save-user" data-id="${u.uid}">حفظ</button></td></tr>`).join("")}
       </tbody></table></div></div>
     <div class="card"><h3>⚙️ إعدادات الخطط والاشتراكات</h3>
       <form data-form="settings">
         <div class="field"><label><input type="checkbox" id="st-launch" ${s.launchFree ? "checked" : ""}> فترة الإطلاق المجانية مفعّلة</label></div>
-        <div class="field"><label><input type="checkbox" id="st-pay" ${s.paymentsEnabled ? "checked" : ""} disabled> تفعيل الدفع الإلكتروني</label><span class="hint">معطّل حالياً — يتطلب ربط بوابة دفع (انظري دليل الإعداد، المرحلة المستقبلية).</span></div>
+        <div class="field"><label for="st-info">طريقة الاشتراك والتحويل (تظهر للإدارية الجديدة وفي صفحة الاشتراك)</label>
+          <textarea class="input" id="st-info" maxlength="1500" style="min-height:130px" placeholder="مثال:\nقيمة الاشتراك الشهري: ... ريال\nالتحويل إلى: (اسم البنك والآيبان)\nبعد التحويل أرسلي الإيصال على واتساب: 05xxxxxxxx">${esc(s.paymentInfo || "")}</textarea></div>
         <div class="table-wrap"><table class="table"><thead><tr><th>الخطة</th><th>أقصى حجم للملف (م.ب)</th><th>المساحة الكلية (م.ب)</th><th>السعر (ريال)</th></tr></thead><tbody>
         ${Object.entries(s.plans).map(([k, v]) => `<tr><td><b>${esc(v.label)}</b></td>
           <td><input class="input" type="number" min="1" max="${HARD_MAX_MB}" id="pl-${k}-file" value="${v.maxFileMB}"></td>
@@ -841,6 +859,13 @@ const actions = {
   },
   logout: async () => { if (await confirmBox("تسجيل الخروج", "هل تريدين تسجيل الخروج؟ ملفاتك محفوظة وستجدينها عند الدخول من أي جهاز.", "خروج")) await state.store.signOut(); },
   upload: openUpload,
+  recheck: async () => {
+    const p = await state.store.ensureProfile(state.user);
+    state.profile = p;
+    if (p.status === "pending") { toast("لم يُفعَّل الحساب بعد. بعد تأكيد الدفع ستفعّله المشرفة.", ""); return; }
+    await loadAll(); renderShell(); toast("تم تفعيل حسابك 🎉", "ok");
+  },
+  "logout-now": () => state.store.signOut(),
   "new-report": () => reportEditor(null),
   "new-folder": async () => {
     if (!canWrite()) return;
@@ -932,7 +957,7 @@ const actions = {
   subscribe: (d) => {
     const s = state.settings;
     openModal(`<h3>⭐ الاشتراك ${esc(s.plans[d.plan].label)}</h3>
-      ${s.paymentsEnabled ? `<p>جارٍ تحويلك لبوابة الدفع…</p>` : `<div class="alert info">الدفع الإلكتروني غير مفعّل حالياً${s.launchFree ? "، والمنصة مجانية خلال فترة الإطلاق" : ""}. للترقية تواصلي مع مشرفة المنصة وستفعّل اشتراكك يدوياً.</div>`}
+      ${(s.paymentInfo || "").trim() ? `<div class="alert info" style="white-space:pre-wrap;line-height:1.9">${esc(s.paymentInfo)}</div><p class="hint">بعد التحويل ستفعّل المشرفة اشتراكك يدوياً.</p>` : `<div class="alert info">للاشتراك تواصلي مع مشرفة المنصة، وستفعّل اشتراكك يدوياً بعد الدفع.</div>`}
       <div class="modal-actions"><button class="btn" data-close>حسناً</button></div>`);
   },
   "admin-save-user": async (d) => {
@@ -993,7 +1018,7 @@ document.addEventListener("submit", async (e) => {
       for (const k of Object.keys(state.settings.plans)) {
         plans[k] = { label: state.settings.plans[k].label, maxFileMB: Math.min(HARD_MAX_MB, Math.max(1, +$(`#pl-${k}-file`).value || 1)), maxStorageMB: Math.max(10, +$(`#pl-${k}-sto`).value || 10), priceSAR: k === "free" ? 0 : Math.max(0, +$(`#pl-${k}-price`).value || 0) };
       }
-      const data = { launchFree: $("#st-launch").checked, paymentsEnabled: false, plans };
+      const data = { launchFree: $("#st-launch").checked, paymentsEnabled: false, paymentInfo: $("#st-info").value.slice(0, 1500), plans };
       await state.store.saveSettings(data); state.settings = mergeSettings(data); toast("تم حفظ الإعدادات ✅", "ok");
     }
   } catch (err) {

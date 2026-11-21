@@ -34,7 +34,7 @@ service cloud.firestore {
         && request.resource.data.email == request.auth.token.email
         && request.resource.data.role == 'user'
         && request.resource.data.plan == 'free'
-        && request.resource.data.status == 'active'
+        && request.resource.data.status == 'pending'
         && request.resource.data.subscriptionEnd == null
         && request.resource.data.storageUsed == 0;
 
@@ -49,7 +49,7 @@ service cloud.firestore {
           isAdmin()
           && changed().hasOnly(['plan','status','subscriptionEnd'])
           && request.resource.data.plan in ['free','monthly','yearly']
-          && request.resource.data.status in ['active','suspended']
+          && request.resource.data.status in ['pending','active','suspended']
           && (request.resource.data.subscriptionEnd == null || request.resource.data.subscriptionEnd is number)
         );
 
