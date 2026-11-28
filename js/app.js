@@ -1019,8 +1019,9 @@ function reportEditor(r) {
         <div class="field"><label>نوع التقرير</label><select class="input" id="rp-type">${Object.entries(REPORT_TYPES).map(([k, v]) => `<option value="${k}" ${r.rtype === k ? "selected" : ""}>${v}</option>`).join("")}</select></div>
         <div class="field"><label>التاريخ</label><input class="input" type="date" id="rp-date" value="${esc(r.date)}"></div>
         <div class="field"><label>العام الدراسي</label><select class="input" id="rp-year">${YEARS.map((y) => `<option value="${y}" ${y === r.year ? "selected" : ""}>${y}هـ</option>`).join("")}</select></div>
-        <div class="field"><label>اسم المدرسة (يظهر في الترويسة)</label><input class="input" id="rp-school" maxlength="120" value="${esc(r.school || printHeader().school || "")}"></div>
-        <div class="field"><label>إدارة التعليم (يظهر في الترويسة)</label><input class="input" id="rp-dept" maxlength="120" placeholder="مثال: الإدارة العامة للتعليم بمنطقة جازان" value="${esc(printHeader().dept || "")}"></div>
+        <div class="field"><label>اسم المدرسة (للترويسة)</label><input class="input" id="rp-school" maxlength="120" value="${esc(r.school || printHeader().school || "")}"></div>
+        <div class="field"><label>إدارة التعليم (للترويسة)</label><input class="input" id="rp-dept" maxlength="120" placeholder="مثال: الإدارة العامة للتعليم" value="${esc(printHeader().dept || "")}"></div>
+        <div class="field"><label>المنطقة / المحافظة (للترويسة)</label><input class="input" id="rp-region" maxlength="120" placeholder="مثال: بمنطقة جازان — مكتب تعليم صبيا" value="${esc(printHeader().region || "")}"></div>
       </div>
       <div class="field"><label>نص التقرير</label><textarea class="input" id="rp-content" maxlength="20000" hidden>${esc(r.content)}</textarea><div id="rp-blocks" class="rp-blocks"></div></div>
       <div class="modal-actions"><button class="btn">💾 حفظ</button>
@@ -1068,7 +1069,7 @@ function reportEditor(r) {
     $("#rp-content").value = out.join("\n");
   }
   buildBlocks();
-  const saveHeader = () => { try { localStorage.setItem(HDR_KEY, JSON.stringify({ dept: $("#rp-dept").value.trim(), school: $("#rp-school").value.trim() })); } catch {} };
+  const saveHeader = () => { try { localStorage.setItem(HDR_KEY, JSON.stringify({ dept: $("#rp-dept").value.trim(), region: $("#rp-region").value.trim(), school: $("#rp-school").value.trim() })); } catch {} };
   const collect = () => (syncBlocks(), saveHeader(), { title: $("#rp-title").value.trim(), rtype: $("#rp-type").value, date: $("#rp-date").value, year: $("#rp-year").value, school: $("#rp-school").value.trim(), content: $("#rp-content").value, section: secId, folderId: r.id ? r.folderId || null : state.folderId || null });
   const save = async () => {
     const d = collect();
@@ -1103,7 +1104,7 @@ function printHeader() { try { return JSON.parse(localStorage.getItem(HDR_KEY) |
 function officialHead(title, sub, metaLines) {
   const h = printHeader();
   return `<div class="ph-top">
-      <div class="ph-ent"><b>المملكة العربية السعودية</b><b>وزارة التعليم</b>${h.dept ? `<span>${esc(h.dept)}</span>` : ""}${h.school ? `<span>${esc(h.school)}</span>` : ""}</div>
+      <div class="ph-ent"><b>المملكة العربية السعودية</b><b>وزارة التعليم</b>${h.dept ? `<span>${esc(h.dept)}</span>` : ""}${h.region ? `<span>${esc(h.region)}</span>` : ""}${h.school ? `<span>${esc(h.school)}</span>` : ""}</div>
       <img class="ph-logo" src="img/moe-color.png" alt="وزارة التعليم">
       <div class="ph-meta">${metaLines.filter(Boolean).map((l) => `<span>${l}</span>`).join("")}</div>
     </div>
