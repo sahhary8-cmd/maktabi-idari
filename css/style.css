@@ -254,23 +254,37 @@ table.table { width: 100%; border-collapse: collapse; background: #fff; }
 
 /* ===== الطباعة ===== */
 #print-area { display: none; }
-.print-doc { font-family: var(--font); color: #000; padding: 10mm; }
+.print-doc { font-family: "Sakkal Majalla", var(--font); color: #1b2a30; padding: 0; }
+.ph-top { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 12px; padding: 4px 2px 12px; border-bottom: 3px solid transparent; border-image: linear-gradient(90deg, #07A869, #0DA9A6, #3D7EB9) 1; }
+.ph-ent { display: flex; flex-direction: column; gap: 2px; font-size: 14px; color: #15445A; line-height: 1.6; }
+.ph-ent b { font-weight: 700; }
+.ph-logo { height: 70px; width: auto; display: block; }
+.ph-meta { display: flex; flex-direction: column; gap: 2px; font-size: 13px; color: #33505c; text-align: left; line-height: 1.6; }
+.ph-title { margin: 16px auto 18px; text-align: center; }
+.ph-title h1 { display: inline-block; margin: 0; font-size: 21px; color: #fff; background: #15445A; padding: 8px 28px; border-radius: 22px; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.ph-sub { margin-top: 6px; font-size: 13px; color: #0DA9A6; font-weight: 700; }
+.ph-foot { margin-top: 24px; height: 6px; border-radius: 3px; background: linear-gradient(90deg, #07A869, #0DA9A6, #3D7EB9); -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.print-sign .ps { display: flex; flex-direction: column; gap: 10px; min-width: 200px; text-align: center; }
+.print-sign .ps b { color: #15445A; }
 .print-head { display: flex; justify-content: space-between; border-bottom: 3px solid var(--petrol); padding-bottom: 10px; margin-bottom: 18px; }
 .print-head h1 { margin: 0; font-size: 22px; color: var(--navy); }
 .print-meta { font-size: 14px; color: #333; }
 .print-body { font-size: 16px; line-height: 2; }
 .print-line { white-space: pre-wrap; min-height: 1em; }
-.print-table { width: 100%; border-collapse: collapse; margin: 6px 0 10px; font-size: 14px; line-height: 1.5; }
+.print-table { width: 100%; border-collapse: collapse; margin: 6px 0 12px; font-size: 14px; line-height: 1.5; break-inside: auto; }
+.print-table tr { break-inside: avoid; }
+.print-table td:first-child { background: #eef5f6; font-weight: 700; color: #15445A; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.print-line { font-size: 15px; }
 .print-table th { background: #15445A; color: #fff; padding: 6px 8px; border: 1px solid #15445A; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 .print-table td { border: 1px solid #9fb3bd; padding: 5px 8px; height: 30px; }
 .print-table tbody tr:nth-child(even) td { background: #f2f7f8; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-.print-sign { margin-top: 50px; display: flex; justify-content: space-between; font-size: 15px; }
+.print-sign { margin-top: 40px; display: flex; justify-content: space-around; font-size: 15px; break-inside: avoid; }
 
 @media print {
   body { background: #fff; }
   body > *:not(#print-area) { display: none !important; }
   #print-area { display: block !important; }
-  @page { size: A4; margin: 12mm; }
+  @page { size: A4; margin: 15mm; }
 }
 
 /* ===== الجوال ===== */
@@ -312,3 +326,5 @@ table.table { width: 100%; border-collapse: collapse; background: #fff; }
 .tbl-edit td:first-child input { min-width: 36px; text-align: center; }
 .tbl-edit input:focus { outline: 2px solid #0DA9A6; outline-offset: -2px; }
 .tbl-edit .add-row { margin-top: 6px; }
+
+.print-line.ph-h { font-weight: 700; color: #15445A; font-size: 16px; margin-top: 6px; border-right: 4px solid #0DA9A6; padding-right: 8px; }

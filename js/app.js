@@ -13,19 +13,19 @@ const SECTIONS = [
   { id: "evidence", name: "الشواهد والمرفقات", ico: "📎" },
   // ---- التقارير المتخصصة ----
   { id: "madrasati", group: "special", reports: true, name: "تقارير منصة مدرستي", short: "منصة مدرستي", ico: "💻",
-    tpl: "أولاً: بيانات عامة\n- عدد الفصول:\n- عدد المعلمات المفعّلات على المنصة:\n\nثانياً: مؤشرات الاستخدام\n- نسبة دخول الطالبات:\n- الدروس المنشورة:\n- الواجبات المسندة:\n- الاختبارات الإلكترونية:\n\nثالثاً: الملاحظات\n- \n\nرابعاً: الإجراءات والتوصيات\n- " },
+    tpl: "أولاً: بيانات عامة\n| البيان | العدد | ملاحظات |\n| عدد الفصول |  |  |\n| عدد المعلمات المفعّلات على المنصة |  |  |\n\nثانياً: مؤشرات الاستخدام\n| المؤشر | القيمة | ملاحظات |\n| نسبة دخول الطالبات |  |  |\n| الدروس المنشورة |  |  |\n| الواجبات المسندة |  |  |\n| الاختبارات الإلكترونية |  |  |\n\nثالثاً: الملاحظات\n- \n\nرابعاً: الإجراءات والتوصيات\n- " },
   { id: "noor", group: "special", reports: true, name: "تقارير نظام نور", short: "نظام نور", ico: "🌐",
-    tpl: "أولاً: العمليات المنجزة على النظام\n- رصد الغياب اليومي:\n- إدخال الدرجات:\n- تسجيل / نقل الطالبات:\n- تحديث البيانات:\n\nثانياً: الإحصائية\n- عدد الطالبات المسجلات:\n- عدد الطلبات المنجزة:\n\nثالثاً: الملاحظات والعوائق\n- \n\nرابعاً: التوصيات\n- " },
+    tpl: "أولاً: العمليات المنجزة على النظام\n| العملية | تم | العدد | ملاحظات |\n| رصد الغياب اليومي |  |  |  |\n| إدخال الدرجات |  |  |  |\n| تسجيل / نقل الطالبات |  |  |  |\n| تحديث البيانات |  |  |  |\n\nثانياً: الإحصائية\n| البيان | العدد |\n| عدد الطالبات المسجلات |  |\n| عدد الطلبات المنجزة |  |\n\nثالثاً: الملاحظات والعوائق\n- \n\nرابعاً: التوصيات\n- " },
   { id: "office", group: "special", reports: true, name: "تقارير الأعمال المكتبية", short: "الأعمال المكتبية", ico: "🖨️",
-    tpl: "أولاً: الصادر والوارد\n- عدد المعاملات الواردة:\n- عدد المعاملات الصادرة:\n\nثانياً: التعاميم والخطابات\n- \n\nثالثاً: الأعمال المنجزة\n- \n\nرابعاً: الأعمال قيد التنفيذ\n- \n\nخامساً: الملاحظات\n- " },
+    tpl: "أولاً: الصادر والوارد\n| البيان | العدد | ملاحظات |\n| المعاملات الواردة |  |  |\n| المعاملات الصادرة |  |  |\n\nثانياً: التعاميم والخطابات\n| م | رقم التعميم / الخطاب | التاريخ | الموضوع | الإجراء |\n| 1 |  |  |  |  |\n| 2 |  |  |  |  |\n| 3 |  |  |  |  |\n| 4 |  |  |  |  |\n| 5 |  |  |  |  |\n\nثالثاً: الأعمال المنجزة\n- \n\nرابعاً: الأعمال قيد التنفيذ\n- \n\nخامساً: الملاحظات\n- " },
   { id: "transport", group: "special", reports: true, name: "تقارير النقل المدرسي", short: "النقل المدرسي", ico: "🚌",
-    tpl: "أولاً: بيانات النقل\n- عدد الحافلات:\n- عدد السائقين:\n- عدد الطالبات المستفيدات:\n\nثانياً: الالتزام والمتابعة\n- الالتزام بمواعيد الوصول والانصراف:\n- حالات التأخر:\n\nثالثاً: السلامة\n- ملاحظات على سلامة الحافلات:\n- المرافقات:\n\nرابعاً: الإجراءات المتخذة\n- \n\nخامساً: التوصيات\n- " },
+    tpl: "أولاً: بيانات النقل\n| البيان | العدد |\n| عدد الحافلات |  |\n| عدد السائقين |  |\n| عدد الطالبات المستفيدات |  |\n\nثانياً: الالتزام والمتابعة\n| اليوم | الالتزام بموعد الوصول | الالتزام بموعد الانصراف | حالات التأخر | ملاحظات |\n| الأحد |  |  |  |  |\n| الاثنين |  |  |  |  |\n| الثلاثاء |  |  |  |  |\n| الأربعاء |  |  |  |  |\n| الخميس |  |  |  |  |\n\nثالثاً: السلامة\n| البند | متحقق | غير متحقق | ملاحظات |\n| سلامة الحافلات |  |  |  |\n| وجود المرافقات |  |  |  |\n| أحزمة الأمان |  |  |  |\n| حقيبة الإسعافات |  |  |  |\n\nرابعاً: الإجراءات المتخذة\n- \n\nخامساً: التوصيات\n- " },
   { id: "volunteer", group: "special", reports: true, name: "تقارير منصة العمل التطوعي", short: "العمل التطوعي", ico: "🤝",
-    tpl: "أولاً: بيانات الفرصة التطوعية\n- اسم الفرصة:\n- تاريخ التنفيذ:\n- مكان التنفيذ:\n\nثانياً: المشاركة\n- عدد المتطوعات:\n- عدد الساعات التطوعية:\n\nثالثاً: التوثيق في المنصة الوطنية للعمل التطوعي\n- رقم الفرصة:\n- حالة اعتماد الساعات:\n\nرابعاً: الأثر والنتائج\n- \n\nخامساً: الشواهد المرفقة\n- " },
+    tpl: "أولاً: بيانات الفرصة التطوعية\n| البيان | التفاصيل |\n| اسم الفرصة |  |\n| تاريخ التنفيذ |  |\n| مكان التنفيذ |  |\n\nثانياً: المشاركة\n| م | اسم المتطوعة | الدور | عدد الساعات |\n| 1 |  |  |  |\n| 2 |  |  |  |\n| 3 |  |  |  |\n| 4 |  |  |  |\n| 5 |  |  |  |\n| 6 |  |  |  |\n\nثالثاً: التوثيق في المنصة الوطنية للعمل التطوعي\n| البيان | التفاصيل |\n| رقم الفرصة |  |\n| حالة اعتماد الساعات |  |\n\nرابعاً: الأثر والنتائج\n- \n\nخامساً: الشواهد المرفقة\n- " },
   { id: "health", group: "special", reports: true, name: "تقارير الإرشاد الصحي", short: "الإرشاد الصحي", ico: "🩺",
-    tpl: "أولاً: الحالات\n- عدد الحالات المراجِعة:\n- عدد الحالات المحالة للمركز الصحي:\n- التواصل مع أولياء الأمور:\n\nثانياً: البرامج التوعوية\n- عنوان البرنامج:\n- الفئة المستهدفة:\n\nثالثاً: غرفة الإرشاد الصحي\n- جاهزية الأدوات والإسعافات الأولية:\n- الاحتياجات:\n\nرابعاً: التوصيات\n- ",
+    tpl: "أولاً: الحالات\n| البيان | العدد | ملاحظات |\n| الحالات المراجِعة |  |  |\n| الحالات المحالة للمركز الصحي |  |  |\n| التواصل مع أولياء الأمور |  |  |\n\nثانياً: البرامج التوعوية\n| م | عنوان البرنامج | الفئة المستهدفة | التاريخ | عدد المستفيدات |\n| 1 |  |  |  |  |\n| 2 |  |  |  |  |\n| 3 |  |  |  |  |\n| 4 |  |  |  |  |\n\nثالثاً: غرفة الإرشاد الصحي\n| البند | جاهز | يحتاج | ملاحظات |\n| الأدوات |  |  |  |\n| الإسعافات الأولية |  |  |  |\n| الأجهزة |  |  |  |\n\nرابعاً: التوصيات\n- ",
     tpls: [
-      { name: "1. تقرير الإرشاد الصحي (الدوري)", title: "تقرير الإرشاد الصحي", tpl: "أولاً: الحالات\n- عدد الحالات المراجِعة:\n- عدد الحالات المحالة للمركز الصحي:\n- التواصل مع أولياء الأمور:\n\nثانياً: البرامج التوعوية\n- عنوان البرنامج:\n- الفئة المستهدفة:\n\nثالثاً: غرفة الإرشاد الصحي\n- جاهزية الأدوات والإسعافات الأولية:\n- الاحتياجات:\n\nرابعاً: التوصيات\n- " },
+      { name: "1. تقرير الإرشاد الصحي (الدوري)", title: "تقرير الإرشاد الصحي", tpl: "أولاً: الحالات\n| البيان | العدد | ملاحظات |\n| الحالات المراجِعة |  |  |\n| الحالات المحالة للمركز الصحي |  |  |\n| التواصل مع أولياء الأمور |  |  |\n\nثانياً: البرامج التوعوية\n| م | عنوان البرنامج | الفئة المستهدفة | التاريخ | عدد المستفيدات |\n| 1 |  |  |  |  |\n| 2 |  |  |  |  |\n| 3 |  |  |  |  |\n| 4 |  |  |  |  |\n\nثالثاً: غرفة الإرشاد الصحي\n| البند | جاهز | يحتاج | ملاحظات |\n| الأدوات |  |  |  |\n| الإسعافات الأولية |  |  |  |\n| الأجهزة |  |  |  |\n\nرابعاً: التوصيات\n- " },
       { name: "2. المقدمة والرؤية والرسالة والأهداف", title: "ملف الإرشاد الصحي — المقدمة والرؤية والرسالة والأهداف", tpl: "العام الدراسي: ............هـ        الفصل الدراسي: ............\n\nأولاً: المقدمة\n- \n\nثانياً: الرؤية\n- \n\nثالثاً: الرسالة\n- \n\nرابعاً: أهداف التوجيه الصحي\n1- \n2- \n3- \n4- \n5- ", signLines: ["الموجهة الصحية", "مديرة المدرسة"] },
       { name: "3. بيانات المدرسة والتوجيه الصحي", title: "ملف الإرشاد الصحي — البيانات", tpl: "العام الدراسي: ............هـ        الفصل الدراسي: ............\n\nأولاً: بيانات المدرسة\n- اسم المدرسة:\n- المرحلة:\n- عدد الطالبات:\n- المركز الصحي المرتبط:\n- هاتف المركز الصحي:\n\nثانياً: بيانات الموجهة الصحية\n- الاسم:\n- المؤهل:\n- الجوال:\n\nثالثاً: غرفة الإرشاد الصحي\n- التجهيزات المتوفرة:\n- الاحتياجات:", signLines: ["الموجهة الصحية", "مديرة المدرسة"] },
       { name: "4. توثيق الدورات والبرامج واللقاءات المهنية", title: "ملف الإرشاد الصحي — الدورات واللقاءات المهنية", tpl: "العام الدراسي: ............هـ        الفصل الدراسي: ............\n\n| م | الدورة / اللقاء | الجهة | التاريخ | الساعات | الشاهد |\n| 1 |  |  |  |  |  |\n| 2 |  |  |  |  |  |\n| 3 |  |  |  |  |  |\n| 4 |  |  |  |  |  |\n| 5 |  |  |  |  |  |\n| 6 |  |  |  |  |  |\n| 7 |  |  |  |  |  |\n| 8 |  |  |  |  |  |\n| 9 |  |  |  |  |  |\n| 10 |  |  |  |  |  |", signLines: ["الموجهة الصحية", "مديرة المدرسة"] },
@@ -59,9 +59,9 @@ const SECTIONS = [
       { name: "32. خاتمة الملف", title: "ملف الإرشاد الصحي — الخاتمة", tpl: "العام الدراسي: ............هـ        الفصل الدراسي: ............\n\nالخاتمة:\n- ", signLines: ["الموجهة الصحية", "مديرة المدرسة"] }
     ] },
   { id: "absence", group: "special", reports: true, name: "تقارير الغياب", short: "الغياب", ico: "📅",
-    tpl: "أولاً: الإحصائية\n- عدد الطالبات الكلي:\n- عدد الغائبات:\n- عدد المتأخرات:\n- نسبة الحضور:\n\nثانياً: الغياب حسب الصف\n- \n\nثالثاً: الإجراءات المتخذة\n- التواصل مع أولياء الأمور:\n- التعهدات:\n- الإحالة للموجهة الطلابية:\n\nرابعاً: الانتظام الكامل (طالبات لم يغبن)\n- \n\nخامساً: التوصيات\n- " },
+    tpl: "أولاً: الإحصائية\n| البيان | العدد |\n| عدد الطالبات الكلي |  |\n| عدد الغائبات |  |\n| عدد المتأخرات |  |\n| نسبة الحضور |  |\n\nثانياً: الغياب حسب الصف\n| الصف / الفصل | عدد الطالبات | الغائبات | نسبة الحضور |\n|  |  |  |  |\n|  |  |  |  |\n|  |  |  |  |\n|  |  |  |  |\n|  |  |  |  |\n|  |  |  |  |\n\nثالثاً: الإجراءات المتخذة\n| الإجراء | العدد | ملاحظات |\n| التواصل مع أولياء الأمور |  |  |\n| التعهدات |  |  |\n| الإحالة للموجهة الطلابية |  |  |\n\nرابعاً: الانتظام الكامل (طالبات لم يغبن)\n| م | اسم الطالبة | الفصل |\n| 1 |  |  |\n| 2 |  |  |\n| 3 |  |  |\n| 4 |  |  |\n| 5 |  |  |\n| 6 |  |  |\n\nخامساً: التوصيات\n- " },
   { id: "meetings", group: "special", reports: true, name: "تقارير الاجتماعات والسكرتارية", short: "الاجتماعات والسكرتارية", ico: "🗓️",
-    tpl: "أولاً: بيانات الاجتماع\n- نوع الاجتماع:\n- المكان والوقت:\n- رئيسة الاجتماع:\n\nثانياً: الحضور\n- \n\nثالثاً: جدول الأعمال\n1- \n2- \n\nرابعاً: المناقشات\n- \n\nخامساً: القرارات والتوصيات\n| القرار | المسؤولة | موعد التنفيذ |\n- \n\nسادساً: أعمال السكرتارية\n- المحاضر المنجزة:\n- المكاتبات:" },
+    tpl: "أولاً: بيانات الاجتماع\n| البيان | التفاصيل |\n| نوع الاجتماع |  |\n| المكان والوقت |  |\n| رئيسة الاجتماع |  |\n\nثانياً: الحضور\n| م | الاسم | الصفة | التوقيع |\n| 1 |  |  |  |\n| 2 |  |  |  |\n| 3 |  |  |  |\n| 4 |  |  |  |\n| 5 |  |  |  |\n| 6 |  |  |  |\n| 7 |  |  |  |\n| 8 |  |  |  |\n\nثالثاً: جدول الأعمال\n1- \n2- \n3- \n\nرابعاً: المناقشات\n- \n\nخامساً: القرارات والتوصيات\n| م | القرار | المسؤولة | موعد التنفيذ |\n| 1 |  |  |  |\n| 2 |  |  |  |\n| 3 |  |  |  |\n| 4 |  |  |  |\n| 5 |  |  |  |\n\nسادساً: أعمال السكرتارية\n| البيان | التفاصيل |\n| المحاضر المنجزة |  |\n| المكاتبات |  |" },
   { id: "assignments", group: "admin", reports: true, name: "قرارات التكليف والمهام", short: "قرارات التكليف", ico: "📝", signLines: ["مديرة المدرسة"],
     tpls: [
       { name: "تكليف مديرة المدرسة", title: "قرار تكليف مديرة المدرسة", tpl: "قرار تكليف\n\nرقم القرار: ............        التاريخ: ............\n\nإن مديرة المدرسة، بناءً على الصلاحيات الممنوحة لها، واستناداً إلى الدليل التنظيمي لمدارس التعليم العام ومصفوفة المسؤوليات والصلاحيات، وتحقيقاً لمصلحة العمل، تقرر ما يلي:\n\nأولاً: تكليف الأستاذة: ............................  السجل المدني: ............\nبعمل (مديرة المدرسة) للعام الدراسي ............هـ.\n\nثانياً: يقوم المكلفة بالمهام والمسؤوليات التالية (تُكتب من الدليل التنظيمي المعتمد):\n1- \n2- \n3- \n4- \n5- \n6- \n7- \n8- \n\nثالثاً: يُعمل بهذا القرار من تاريخه، ويُبلَّغ لمن يلزم لتنفيذه.\n\nالعلم بالتكليف:\nالمكلفة: ............................  التوقيع: ............  التاريخ: ............" },
@@ -1019,7 +1019,8 @@ function reportEditor(r) {
         <div class="field"><label>نوع التقرير</label><select class="input" id="rp-type">${Object.entries(REPORT_TYPES).map(([k, v]) => `<option value="${k}" ${r.rtype === k ? "selected" : ""}>${v}</option>`).join("")}</select></div>
         <div class="field"><label>التاريخ</label><input class="input" type="date" id="rp-date" value="${esc(r.date)}"></div>
         <div class="field"><label>العام الدراسي</label><select class="input" id="rp-year">${YEARS.map((y) => `<option value="${y}" ${y === r.year ? "selected" : ""}>${y}هـ</option>`).join("")}</select></div>
-        <div class="field"><label>اسم المدرسة (اختياري)</label><input class="input" id="rp-school" maxlength="120" value="${esc(r.school || "")}"></div>
+        <div class="field"><label>اسم المدرسة (يظهر في الترويسة)</label><input class="input" id="rp-school" maxlength="120" value="${esc(r.school || printHeader().school || "")}"></div>
+        <div class="field"><label>إدارة التعليم (يظهر في الترويسة)</label><input class="input" id="rp-dept" maxlength="120" placeholder="مثال: الإدارة العامة للتعليم بمنطقة جازان" value="${esc(printHeader().dept || "")}"></div>
       </div>
       <div class="field"><label>نص التقرير</label><textarea class="input" id="rp-content" maxlength="20000" hidden>${esc(r.content)}</textarea><div id="rp-blocks" class="rp-blocks"></div></div>
       <div class="modal-actions"><button class="btn">💾 حفظ</button>
@@ -1067,7 +1068,8 @@ function reportEditor(r) {
     $("#rp-content").value = out.join("\n");
   }
   buildBlocks();
-  const collect = () => (syncBlocks(), { title: $("#rp-title").value.trim(), rtype: $("#rp-type").value, date: $("#rp-date").value, year: $("#rp-year").value, school: $("#rp-school").value.trim(), content: $("#rp-content").value, section: secId, folderId: r.id ? r.folderId || null : state.folderId || null });
+  const saveHeader = () => { try { localStorage.setItem(HDR_KEY, JSON.stringify({ dept: $("#rp-dept").value.trim(), school: $("#rp-school").value.trim() })); } catch {} };
+  const collect = () => (syncBlocks(), saveHeader(), { title: $("#rp-title").value.trim(), rtype: $("#rp-type").value, date: $("#rp-date").value, year: $("#rp-year").value, school: $("#rp-school").value.trim(), content: $("#rp-content").value, section: secId, folderId: r.id ? r.folderId || null : state.folderId || null });
   const save = async () => {
     const d = collect();
     if (!d.title) { toast("اكتبي عنوان التقرير.", "err"); return null; }
@@ -1092,29 +1094,45 @@ function reportBodyHtml(text) {
     out.push(`<table class="print-table"><thead><tr>${rows[0].concat(Array(n - rows[0].length).fill("")).map((c) => `<th>${esc(c)}</th>`).join("")}</tr></thead><tbody>${rows.slice(1).map((r) => `<tr>${r.concat(Array(n - r.length).fill("")).map((c) => `<td>${esc(c)}</td>`).join("")}</tr>`).join("")}</tbody></table>`);
     buf = [];
   };
-  for (const l of lines) { if (l.trim().startsWith("|")) buf.push(l); else { flush(); out.push(`<div class="print-line">${esc(l) || "&nbsp;"}</div>`); } }
+  for (const l of lines) { if (l.trim().startsWith("|")) buf.push(l); else { flush(); out.push(`<div class="print-line${/^(أولاً|ثانياً|ثالثاً|رابعاً|خامساً|سادساً|سابعاً)\s*:/.test(l.trim()) || (/:\s*$/.test(l.trim()) && l.trim().length < 60) ? " ph-h" : ""}">${esc(l) || "&nbsp;"}</div>`); } }
   flush();
   return out.join("");
+}
+const HDR_KEY = "maktabi-print-header";
+function printHeader() { try { return JSON.parse(localStorage.getItem(HDR_KEY) || "{}"); } catch { return {}; } }
+function officialHead(title, sub, metaLines) {
+  const h = printHeader();
+  return `<div class="ph-top">
+      <div class="ph-ent"><b>المملكة العربية السعودية</b><b>وزارة التعليم</b>${h.dept ? `<span>${esc(h.dept)}</span>` : ""}${h.school ? `<span>${esc(h.school)}</span>` : ""}</div>
+      <img class="ph-logo" src="img/moe-color.png" alt="وزارة التعليم">
+      <div class="ph-meta">${metaLines.filter(Boolean).map((l) => `<span>${l}</span>`).join("")}</div>
+    </div>
+    <div class="ph-title"><h1>${esc(title)}</h1>${sub ? `<div class="ph-sub">${esc(sub)}</div>` : ""}</div>`;
 }
 function printReport(r) {
   const p = state.profile;
   const sdef = SECTIONS.find((s) => s.id === rSec(r)) || {};
-  $("#print-area").innerHTML = `<div class="print-doc">
-    <div class="print-head"><div><h1>${esc(r.title)}</h1><div class="print-meta">${esc(sectionName(rSec(r)))}${sdef.tpls ? "" : " — تقرير " + esc(REPORT_TYPES[r.rtype] || "")}${r.school ? " — " + esc(r.school) : ""}</div></div>
-    ${sdef.tpls ? "" : `<div class="print-meta">التاريخ: ${esc(r.date || "")}<br>${r.date ? esc(fmtHijri(r.date)) : ""}<br>العام الدراسي: ${esc(r.year || "")}هـ</div>`}</div>
+  const t = (sdef.tpls || []).find((x) => x.title === r.title) || {};
+  const sl = t.signLines || sdef.signLines;
+  const meta = sdef.tpls ? [] : [`التاريخ: ${esc(r.date || "")}`, r.date ? esc(fmtHijri(r.date)) : "", `العام الدراسي: ${esc(r.year || "")}هـ`];
+  const sub = sectionName(rSec(r)) + (sdef.tpls ? "" : " — تقرير " + (REPORT_TYPES[r.rtype] || "")) + (r.school && !printHeader().school ? " — " + r.school : "");
+  const signs = sl
+    ? sl.map((l) => `<div class="ps"><b>${esc(l)}</b><span>الاسم: ............................</span><span>التوقيع: ..................</span></div>`).join("")
+    : `<div class="ps"><b>المساعدة الإدارية</b><span>${esc(p.name)}</span><span>التوقيع: ..................</span></div><div class="ps"><b>اعتماد قائدة المدرسة</b><span>الاسم: ............................</span><span>التوقيع: ..................</span></div>`;
+  $("#print-area").innerHTML = `<div class="print-doc">${officialHead(r.title, sub, meta)}
     <div class="print-body">${reportBodyHtml(r.content)}</div>
-    ${(() => { const sd = SECTIONS.find((s) => s.id === rSec(r)) || {}; const sl = ((sd.tpls || []).find((t) => t.title === r.title) || {}).signLines || sd.signLines; return sl
-      ? `<div class="print-sign">${sl.map((l) => `<div>${esc(l)}: ............................<br><br>التوقيع: ..................</div>`).join("")}</div></div>`
-      : `<div class="print-sign"><div>المساعدة الإدارية: ${esc(p.name)}<br><br>التوقيع: ..................</div><div>اعتماد قائدة المدرسة:<br><br>التوقيع: ..................</div></div></div>`; })()}`;
+    <div class="print-sign">${signs}</div><div class="ph-foot"></div></div>`;
   toast("لحفظه PDF: اختاري «حفظ كـ PDF» من نافذة الطباعة.");
-  setTimeout(() => window.print(), 300);
+  const img = $("#print-area .ph-logo");
+  const go = () => setTimeout(() => window.print(), 200);
+  if (img && !img.complete) { img.onload = img.onerror = go; setTimeout(go, 2500); } else go();
 }
 function printIndex() {
   const y = state.archiveYear;
   const files = state.files.filter((f) => !f.deleted && (!y || f.year === y));
   const reports = state.reports.filter((r) => !r.deleted && (!y || r.year === y));
   const rows = files.map((f) => [f.name, sectionName(f.section), f.year, fmtDate(f.createdAt)]).concat(reports.map((r) => [r.title + " (تقرير مكتوب)", sectionName(rSec(r)), r.year, r.date]));
-  $("#print-area").innerHTML = `<div class="print-doc"><div class="print-head"><div><h1>فهرس الأرشيف الإلكتروني</h1><div class="print-meta">${esc(state.profile.name)}</div></div><div class="print-meta">${y ? "العام " + esc(y) + "هـ" : "كل الأعوام"}<br>${fmtDate(Date.now())}</div></div>
+  $("#print-area").innerHTML = `<div class="print-doc">${officialHead("فهرس الأرشيف الإلكتروني", state.profile.name, [y ? "العام " + esc(y) + "هـ" : "كل الأعوام", fmtDate(Date.now())])}
     <table class="table" style="font-size:13px"><thead><tr><th>#</th><th>الاسم</th><th>القسم</th><th>العام</th><th>التاريخ</th></tr></thead><tbody>
     ${rows.map((r, i) => `<tr><td>${i + 1}</td>${r.map((c) => `<td>${esc(c || "")}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
   setTimeout(() => window.print(), 300);
