@@ -22,7 +22,7 @@ service cloud.firestore {
       return ['admin-files','reports','initiatives','safety','parents','supervision','forms','evidence',
               'madrasati','noor','office','transport','volunteer','health','absence','meetings',
               'principal-plan','assignments','custody','plan-review','academic-plan','school-affairs-plan','students-affairs-plan',
-              'counselor-plan','activity-plan'];
+              'counselor-plan','activity-plan','lrc-plan'];
     }
 
     // ---------- الحسابات ----------
