@@ -1021,7 +1021,7 @@ function reportEditor(r) {
         <div class="field"><label>العام الدراسي</label><select class="input" id="rp-year">${YEARS.map((y) => `<option value="${y}" ${y === r.year ? "selected" : ""}>${y}هـ</option>`).join("")}</select></div>
         <div class="field"><label>اسم المدرسة (اختياري)</label><input class="input" id="rp-school" maxlength="120" value="${esc(r.school || "")}"></div>
       </div>
-      <div class="field"><label>نص التقرير</label><textarea class="input" id="rp-content" maxlength="20000" placeholder="اكتبي تفاصيل التقرير هنا…">${esc(r.content)}</textarea></div>
+      <div class="field"><label>نص التقرير</label><textarea class="input" id="rp-content" maxlength="20000" hidden>${esc(r.content)}</textarea><div id="rp-blocks" class="rp-blocks"></div></div>
       <div class="modal-actions"><button class="btn">💾 حفظ</button>
         <button type="button" class="btn btn-outline" id="rp-print">🖨️ حفظ وطباعة / PDF</button>
         <button type="button" class="btn btn-ghost" data-close>إلغاء</button></div></form>`, true);
@@ -1029,12 +1029,45 @@ function reportEditor(r) {
     let lastTpl = secDef.tpls[0];
     $("#rp-tpl").onchange = () => {
       const t = secDef.tpls[+$("#rp-tpl").value];
-      const edited = $("#rp-content").value !== lastTpl.tpl;
+      syncBlocks(); const edited = $("#rp-content").value !== lastTpl.tpl;
       if (edited && !window.confirm("سيُستبدل النص الذي كتبتِه بنص النموذج الجديد. متابعة؟")) { $("#rp-tpl").value = String(secDef.tpls.indexOf(lastTpl)); return; }
-      $("#rp-content").value = t.tpl; $("#rp-title").value = t.title; lastTpl = t;
+      $("#rp-content").value = t.tpl; $("#rp-title").value = t.title; lastTpl = t; buildBlocks();
     };
   }
-  const collect = () => ({ title: $("#rp-title").value.trim(), rtype: $("#rp-type").value, date: $("#rp-date").value, year: $("#rp-year").value, school: $("#rp-school").value.trim(), content: $("#rp-content").value, section: secId, folderId: r.id ? r.folderId || null : state.folderId || null });
+  // محرر مرئي: النص في خانات، والجداول جداول حقيقية بخانات تعبئة
+  function buildBlocks() {
+    const box = $("#rp-blocks"); box.innerHTML = "";
+    const lines = $("#rp-content").value.split("\n"); let buf = [], kind = null;
+    const flush = () => {
+      if (!buf.length) return;
+      if (kind === "t") {
+        const rows = buf.map((l) => l.trim().replace(/^\|/, "").replace(/\|$/, "").split("|").map((c) => c.trim()));
+        const n = Math.max(...rows.map((r) => r.length));
+        const w = document.createElement("div"); w.className = "tbl-edit";
+        w.innerHTML = `<div class="tbl-scroll"><table><thead><tr>${rows[0].concat(Array(n - rows[0].length).fill("")).map((c) => `<th><input value="${esc(c)}"></th>`).join("")}</tr></thead><tbody>${rows.slice(1).map((r) => `<tr>${r.concat(Array(n - r.length).fill("")).map((c) => `<td><input value="${esc(c)}"></td>`).join("")}</tr>`).join("")}</tbody></table></div><button type="button" class="btn btn-ghost btn-sm add-row">➕ إضافة صف</button>`;
+        w.querySelector(".add-row").onclick = () => { const tb = w.querySelector("tbody"); const k = tb.rows.length + 1; tb.insertAdjacentHTML("beforeend", `<tr>${Array.from({ length: n }, (_, i) => `<td><input value="${i === 0 && /^\d+$/.test(tb.rows[0]?.cells[0]?.querySelector("input").value || "") ? k : ""}"></td>`).join("")}</tr>`); };
+        box.appendChild(w);
+      } else {
+        const ta = document.createElement("textarea"); ta.className = "input blk-text"; ta.value = buf.join("\n");
+        const fit = () => { ta.style.height = "auto"; ta.style.height = ta.scrollHeight + 4 + "px"; };
+        ta.addEventListener("input", fit); box.appendChild(ta); setTimeout(fit, 0);
+      }
+      buf = [];
+    };
+    for (const l of lines) { const k = l.trim().startsWith("|") ? "t" : "x"; if (k !== kind) { flush(); kind = k; } buf.push(l); }
+    flush();
+    if (!box.children.length) { kind = "x"; buf = [""]; flush(); }
+  }
+  function syncBlocks() {
+    const out = [];
+    for (const el of $("#rp-blocks").children) {
+      if (el.classList.contains("blk-text")) out.push(el.value);
+      else el.querySelectorAll("tr").forEach((tr) => out.push("| " + [...tr.querySelectorAll("input")].map((i) => i.value.replace(/\|/g, "/").replace(/\n/g, " ")).join(" | ") + " |"));
+    }
+    $("#rp-content").value = out.join("\n");
+  }
+  buildBlocks();
+  const collect = () => (syncBlocks(), { title: $("#rp-title").value.trim(), rtype: $("#rp-type").value, date: $("#rp-date").value, year: $("#rp-year").value, school: $("#rp-school").value.trim(), content: $("#rp-content").value, section: secId, folderId: r.id ? r.folderId || null : state.folderId || null });
   const save = async () => {
     const d = collect();
     if (!d.title) { toast("اكتبي عنوان التقرير.", "err"); return null; }
