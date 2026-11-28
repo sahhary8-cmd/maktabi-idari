@@ -20,7 +20,8 @@ service cloud.firestore {
     function optStr(v, max) { return v == null || str(v, max); }
     function sections() {
       return ['admin-files','reports','initiatives','safety','parents','supervision','forms','evidence',
-              'madrasati','noor','office','transport','volunteer','health','absence','meetings'];
+              'madrasati','noor','office','transport','volunteer','health','absence','meetings',
+              'principal-plan','assignments','custody'];
     }
 
     // ---------- الحسابات ----------
