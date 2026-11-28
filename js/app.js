@@ -28,6 +28,21 @@ const SECTIONS = [
     tpl: "أولاً: الإحصائية\n- عدد الطالبات الكلي:\n- عدد الغائبات:\n- عدد المتأخرات:\n- نسبة الحضور:\n\nثانياً: الغياب حسب الصف\n- \n\nثالثاً: الإجراءات المتخذة\n- التواصل مع أولياء الأمور:\n- التعهدات:\n- الإحالة للموجهة الطلابية:\n\nرابعاً: الانتظام الكامل (طالبات لم يغبن)\n- \n\nخامساً: التوصيات\n- " },
   { id: "meetings", group: "special", reports: true, name: "تقارير الاجتماعات والسكرتارية", short: "الاجتماعات والسكرتارية", ico: "🗓️",
     tpl: "أولاً: بيانات الاجتماع\n- نوع الاجتماع:\n- المكان والوقت:\n- رئيسة الاجتماع:\n\nثانياً: الحضور\n- \n\nثالثاً: جدول الأعمال\n1- \n2- \n\nرابعاً: المناقشات\n- \n\nخامساً: القرارات والتوصيات\n| القرار | المسؤولة | موعد التنفيذ |\n- \n\nسادساً: أعمال السكرتارية\n- المحاضر المنجزة:\n- المكاتبات:" },
+  { id: "principal-plan", group: "special", reports: true, name: "ملف خطة عمل مديرة المدرسة", short: "خطة عمل المديرة", ico: "📘", signer: "مديرة المدرسة", approver: "",
+    tpls: [
+      { name: "الغلاف والمقدمة والرؤية والرسالة والأهداف", title: "خطة عمل مديرة المدرسة — المقدمة", tpl: "العام الدراسي: ............هـ        الفصل الدراسي: ............\n\nأولاً: المقدمة\n- \n\nثانياً: الرؤية\n- \n\nثالثاً: الرسالة\n- \n\nرابعاً: أهداف الخطة\n1- \n2- \n3- \n4- \n5- " },
+      { name: "مصادر ومرتكزات بناء الخطة", title: "خطة عمل مديرة المدرسة — مصادر ومرتكزات الخطة", tpl: "العام الدراسي: ............هـ        الفصل الدراسي: ............\n\nمصادر ومرتكزات بناء الخطة:\n1- الدليل التنظيمي لمدارس التعليم العام\n2- الدليل الإجرائي\n3- التقويم الدراسي المعتمد\n4- الخطة التشغيلية للمدرسة\n5- نتائج التقويم المدرسي (الذاتي والخارجي)\n6- نتائج الاختبارات الوطنية\n7- التعاميم والأنظمة المحدثة\n8- احتياجات المدرسة ومنسوباتها\n\nكيفية الاستفادة منها:\n- " },
+      { name: "بيانات مديرة المدرسة ومعلومات المدرسة", title: "خطة عمل مديرة المدرسة — البيانات والمعلومات", tpl: "العام الدراسي: ............هـ        الفصل الدراسي: ............\n\nأولاً: بيانات مديرة المدرسة\n- الاسم:\n- المؤهل:\n- التخصص:\n- سنوات الخبرة:\n- الجوال:\n- البريد الإلكتروني:\n\nثانياً: معلومات المدرسة\n- اسم المدرسة:\n- الرقم الوزاري:\n- المرحلة:\n- نوع المبنى:\n- عدد الطالبات:\n- عدد الفصول:\n- عدد المعلمات:\n- عدد الإداريات:\n- عدد التخصصات المساندة:\n- العنوان:" },
+      { name: "المهام والمسؤوليات الوظيفية وفق الدليل التنظيمي", title: "خطة عمل مديرة المدرسة — المهام والمسؤوليات الوظيفية", tpl: "العام الدراسي: ............هـ        الفصل الدراسي: ............\n\nالمهام والمسؤوليات حسب المجال (تُكتب من الدليل التنظيمي المعتمد):\n\n1- القيادة والتخطيط:\n- \n\n2- الإشراف التعليمي والفني:\n- \n\n3- الشؤون الإدارية والتنظيمية:\n- \n\n4- شؤون الطالبات:\n- \n\n5- الشراكة الأسرية والمجتمعية:\n- \n\n6- الأمن والسلامة:\n- \n\n7- التقويم والجودة والتحسين:\n- " },
+      { name: "المسؤوليات اليومية", title: "خطة عمل مديرة المدرسة — المسؤوليات اليومية", tpl: "العام الدراسي: ............هـ        الفصل الدراسي: ............\n\nاليوم: ............   التاريخ: ............\n\n| م | المسؤولية / المهمة | المجال | التوقيت | منفذ / جزئي / لم ينفذ | ملاحظات |\n|  |  |  |  |  |  |\n|  |  |  |  |  |  |\n|  |  |  |  |  |  |\n|  |  |  |  |  |  |\n|  |  |  |  |  |  |\n|  |  |  |  |  |  |\n|  |  |  |  |  |  |\n|  |  |  |  |  |  |\n|  |  |  |  |  |  |\n|  |  |  |  |  |  |\n\nملاحظات المديرة:\n- " },
+      { name: "المسؤوليات الأسبوعية", title: "خطة عمل مديرة المدرسة — المسؤوليات الأسبوعية", tpl: "العام الدراسي: ............هـ        الفصل الدراسي: ............\n\nالأسبوع: ............   من: ............   إلى: ............\n\n| م | المسؤولية / المهمة | المجال | التوقيت | منفذ / جزئي / لم ينفذ | ملاحظات |\n|  |  |  |  |  |  |\n|  |  |  |  |  |  |\n|  |  |  |  |  |  |\n|  |  |  |  |  |  |\n|  |  |  |  |  |  |\n|  |  |  |  |  |  |\n|  |  |  |  |  |  |\n|  |  |  |  |  |  |\n|  |  |  |  |  |  |\n|  |  |  |  |  |  |\n\nملاحظات المديرة:\n- " },
+      { name: "المسؤوليات الشهرية", title: "خطة عمل مديرة المدرسة — المسؤوليات الشهرية", tpl: "العام الدراسي: ............هـ        الفصل الدراسي: ............\n\nالشهر: ............\n\n| م | المسؤولية / المهمة | المجال | التوقيت | منفذ / جزئي / لم ينفذ | ملاحظات |\n|  |  |  |  |  |  |\n|  |  |  |  |  |  |\n|  |  |  |  |  |  |\n|  |  |  |  |  |  |\n|  |  |  |  |  |  |\n|  |  |  |  |  |  |\n|  |  |  |  |  |  |\n|  |  |  |  |  |  |\n|  |  |  |  |  |  |\n|  |  |  |  |  |  |\n\nملاحظات المديرة:\n- " },
+      { name: "المسؤوليات الفصلية", title: "خطة عمل مديرة المدرسة — المسؤوليات الفصلية", tpl: "العام الدراسي: ............هـ        الفصل الدراسي: ............\n\n\n| م | المسؤولية / المهمة | المجال | التوقيت | منفذ / جزئي / لم ينفذ | ملاحظات |\n|  |  |  |  |  |  |\n|  |  |  |  |  |  |\n|  |  |  |  |  |  |\n|  |  |  |  |  |  |\n|  |  |  |  |  |  |\n|  |  |  |  |  |  |\n|  |  |  |  |  |  |\n|  |  |  |  |  |  |\n|  |  |  |  |  |  |\n|  |  |  |  |  |  |\n\nملاحظات المديرة:\n- " },
+      { name: "التوزيع الزمني لأسابيع الفصل الدراسي", title: "خطة عمل مديرة المدرسة — التوزيع الزمني لأسابيع الفصل", tpl: "العام الدراسي: ............هـ        الفصل الدراسي: ............\n\n| الأسبوع | من | إلى | المهام الرئيسة | ملاحظات |\n| الأسبوع 1 |  |  |  |  |\n| الأسبوع 2 |  |  |  |  |\n| الأسبوع 3 |  |  |  |  |\n| الأسبوع 4 |  |  |  |  |\n| الأسبوع 5 |  |  |  |  |\n| الأسبوع 6 |  |  |  |  |\n| الأسبوع 7 |  |  |  |  |\n| الأسبوع 8 |  |  |  |  |\n| الأسبوع 9 |  |  |  |  |\n| الأسبوع 10 |  |  |  |  |\n| الأسبوع 11 |  |  |  |  |\n| الأسبوع 12 |  |  |  |  |\n| الأسبوع 13 |  |  |  |  |\n| الأسبوع 14 |  |  |  |  |\n| الأسبوع 15 |  |  |  |  |\n| الأسبوع 16 |  |  |  |  |\n| الأسبوع 17 |  |  |  |  |\n| الأسبوع 18 |  |  |  |  |" },
+      { name: "الخطة الزمنية لبداية الفصل الدراسي", title: "خطة عمل مديرة المدرسة — الخطة الزمنية لبداية الفصل", tpl: "العام الدراسي: ............هـ        الفصل الدراسي: ............\n\nأولاً: قبل بدء الدراسة\n| المهمة | المسؤولة | الموعد | الحالة |\n|  |  |  |  |\n|  |  |  |  |\n|  |  |  |  |\n|  |  |  |  |\n\nثانياً: الأسبوع الأول\n| المهمة | المسؤولة | الموعد | الحالة |\n|  |  |  |  |\n|  |  |  |  |\n|  |  |  |  |\n|  |  |  |  |\n\nثالثاً: الأسبوع الثاني\n| المهمة | المسؤولة | الموعد | الحالة |\n|  |  |  |  |\n|  |  |  |  |\n|  |  |  |  |\n|  |  |  |  |" },
+      { name: "نموذج متابعة الأعمال الأسبوعية", title: "خطة عمل مديرة المدرسة — متابعة الأعمال الأسبوعية", tpl: "العام الدراسي: ............هـ        الفصل الدراسي: ............\n\nالأسبوع: ............   من: ............   إلى: ............\n\n| م | العمل | المسؤولة | منفذ / جزئي / لم ينفذ | الشاهد | ملاحظات |\n|  |  |  |  |  |  |\n|  |  |  |  |  |  |\n|  |  |  |  |  |  |\n|  |  |  |  |  |  |\n|  |  |  |  |  |  |\n|  |  |  |  |  |  |\n|  |  |  |  |  |  |\n|  |  |  |  |  |  |\n|  |  |  |  |  |  |\n|  |  |  |  |  |  |\n\nأعمال تُرحّل للأسبوع القادم:\n- \n\nملاحظات المديرة:\n- " },
+      { name: "مؤشرات التنفيذ والمتابعة وتوثيق الإنجاز", title: "خطة عمل مديرة المدرسة — مؤشرات التنفيذ وتوثيق الإنجاز", tpl: "العام الدراسي: ............هـ        الفصل الدراسي: ............\n\n| م | المؤشر | المستهدف | المتحقق | نسبة الإنجاز | الشاهد |\n|  |  |  |  |  |  |\n|  |  |  |  |  |  |\n|  |  |  |  |  |  |\n|  |  |  |  |  |  |\n|  |  |  |  |  |  |\n|  |  |  |  |  |  |\n|  |  |  |  |  |  |\n|  |  |  |  |  |  |\n\nملخص الإنجاز:\n- \n\nالتوصيات:\n- " }
+    ] },
 ];
 SECTIONS.find((s) => s.id === "reports").reports = true;
 const MAIN_SECTIONS = SECTIONS.filter((s) => s.group !== "special");
@@ -740,9 +755,11 @@ function reportEditor(r) {
   const today = new Date().toISOString().slice(0, 10);
   const secId = r ? rSec(r) : state.section || "reports";
   const secDef = SECTIONS.find((s) => s.id === secId) || {};
-  r = r || { title: secDef.id === "reports" ? "" : secDef.name.replace(/^تقارير/, "تقرير"), rtype: "daily", date: today, year: DEFAULT_YEAR, content: secDef.tpl || "", school: "" };
+  const firstTpl = (secDef.tpls || [])[0];
+  r = r || { title: firstTpl ? firstTpl.title : secDef.id === "reports" ? "" : secDef.name.replace(/^تقارير/, "تقرير"), rtype: "daily", date: today, year: DEFAULT_YEAR, content: firstTpl ? firstTpl.tpl : secDef.tpl || "", school: "" };
+  const tplPicker = !r.id && secDef.tpls ? `<div class="field"><label>النموذج</label><select class="input" id="rp-tpl">${secDef.tpls.map((t, i) => `<option value="${i}">${i + 1}- ${esc(t.name)}</option>`).join("")}</select></div>` : "";
   openModal(`<h3>${r.id ? "✏️ تعديل تقرير" : "✍️ تقرير جديد"} — ${esc(secDef.short || secDef.name || "")}</h3>
-    <form id="rp-form">
+    <form id="rp-form">${tplPicker}
       <div class="field"><label>عنوان التقرير</label><input class="input" id="rp-title" required maxlength="150" value="${esc(r.title)}" placeholder="مثال: تقرير الإشراف اليومي"></div>
       <div class="grid-2">
         <div class="field"><label>نوع التقرير</label><select class="input" id="rp-type">${Object.entries(REPORT_TYPES).map(([k, v]) => `<option value="${k}" ${r.rtype === k ? "selected" : ""}>${v}</option>`).join("")}</select></div>
@@ -754,6 +771,15 @@ function reportEditor(r) {
       <div class="modal-actions"><button class="btn">💾 حفظ</button>
         <button type="button" class="btn btn-outline" id="rp-print">🖨️ حفظ وطباعة / PDF</button>
         <button type="button" class="btn btn-ghost" data-close>إلغاء</button></div></form>`, true);
+  if ($("#rp-tpl")) {
+    let lastTpl = secDef.tpls[0];
+    $("#rp-tpl").onchange = () => {
+      const t = secDef.tpls[+$("#rp-tpl").value];
+      const edited = $("#rp-content").value !== lastTpl.tpl;
+      if (edited && !window.confirm("سيُستبدل النص الذي كتبتِه بنص النموذج الجديد. متابعة؟")) { $("#rp-tpl").value = String(secDef.tpls.indexOf(lastTpl)); return; }
+      $("#rp-content").value = t.tpl; $("#rp-title").value = t.title; lastTpl = t;
+    };
+  }
   const collect = () => ({ title: $("#rp-title").value.trim(), rtype: $("#rp-type").value, date: $("#rp-date").value, year: $("#rp-year").value, school: $("#rp-school").value.trim(), content: $("#rp-content").value, section: secId, folderId: r.id ? r.folderId || null : state.folderId || null });
   const save = async () => {
     const d = collect();
@@ -769,13 +795,30 @@ function reportEditor(r) {
   $("#rp-form").onsubmit = async (e) => { e.preventDefault(); if (await save()) { closeModal(); renderView(); } };
   $("#rp-print").onclick = async () => { const s = await save(); if (s) { closeModal(); renderView(); printReport(s); } };
 }
+// نص التقرير: الأسطر التي تبدأ بـ | تتحول إلى جدول مطبوع
+function reportBodyHtml(text) {
+  const lines = String(text || "").split("\n"); const out = []; let buf = [];
+  const flush = () => {
+    if (!buf.length) return;
+    const rows = buf.map((l) => l.trim().replace(/^\|/, "").replace(/\|$/, "").split("|").map((c) => c.trim()));
+    const n = Math.max(...rows.map((r) => r.length));
+    out.push(`<table class="print-table"><thead><tr>${rows[0].concat(Array(n - rows[0].length).fill("")).map((c) => `<th>${esc(c)}</th>`).join("")}</tr></thead><tbody>${rows.slice(1).map((r) => `<tr>${r.concat(Array(n - r.length).fill("")).map((c) => `<td>${esc(c)}</td>`).join("")}</tr>`).join("")}</tbody></table>`);
+    buf = [];
+  };
+  for (const l of lines) { if (l.trim().startsWith("|")) buf.push(l); else { flush(); out.push(`<div class="print-line">${esc(l) || "&nbsp;"}</div>`); } }
+  flush();
+  return out.join("");
+}
 function printReport(r) {
   const p = state.profile;
+  const sdef = SECTIONS.find((s) => s.id === rSec(r)) || {};
   $("#print-area").innerHTML = `<div class="print-doc">
-    <div class="print-head"><div><h1>${esc(r.title)}</h1><div class="print-meta">${esc(sectionName(rSec(r)))} — تقرير ${esc(REPORT_TYPES[r.rtype] || "")}${r.school ? " — " + esc(r.school) : ""}</div></div>
-    <div class="print-meta">التاريخ: ${esc(r.date || "")}<br>${r.date ? esc(fmtHijri(r.date)) : ""}<br>العام الدراسي: ${esc(r.year || "")}هـ</div></div>
-    <div class="print-body">${esc(r.content)}</div>
-    <div class="print-sign"><div>المساعدة الإدارية: ${esc(p.name)}<br><br>التوقيع: ..................</div><div>اعتماد قائدة المدرسة:<br><br>التوقيع: ..................</div></div></div>`;
+    <div class="print-head"><div><h1>${esc(r.title)}</h1><div class="print-meta">${esc(sectionName(rSec(r)))}${sdef.tpls ? "" : " — تقرير " + esc(REPORT_TYPES[r.rtype] || "")}${r.school ? " — " + esc(r.school) : ""}</div></div>
+    ${sdef.tpls ? "" : `<div class="print-meta">التاريخ: ${esc(r.date || "")}<br>${r.date ? esc(fmtHijri(r.date)) : ""}<br>العام الدراسي: ${esc(r.year || "")}هـ</div>`}</div>
+    <div class="print-body">${reportBodyHtml(r.content)}</div>
+    ${(() => { const sd = SECTIONS.find((s) => s.id === rSec(r)) || {}; return sd.signer
+      ? `<div class="print-sign"><div>${esc(sd.signer)}: ${esc(p.name)}<br><br>التوقيع: ..................</div></div></div>`
+      : `<div class="print-sign"><div>المساعدة الإدارية: ${esc(p.name)}<br><br>التوقيع: ..................</div><div>اعتماد قائدة المدرسة:<br><br>التوقيع: ..................</div></div></div>`; })()}`;
   toast("لحفظه PDF: اختاري «حفظ كـ PDF» من نافذة الطباعة.");
   setTimeout(() => window.print(), 300);
 }
