@@ -1,5 +1,6 @@
 // ===== مكتبي الإداري الرقمي — منطق التطبيق =====
 import { createDemoStore } from "./store-demo.js";
+import { renderAbsence } from "./absence.js?v=20261203a";
 
 // ---------------- الثوابت ----------------
 const SECTIONS = [
@@ -640,6 +641,7 @@ function renderShell() {
   renderView();
 }
 function isActive(id) {
+  if (id === "sec:absence" && state.view === "absence-analysis") return true;
   if (id.startsWith("sec:")) return state.view === "section" && state.section === id.slice(4);
   return state.view === id;
 }
@@ -658,6 +660,7 @@ function renderView() {
   else if (v === "trash") c.innerHTML = viewTrash();
   else if (v === "backup") c.innerHTML = viewBackup();
   else if (v === "account") c.innerHTML = viewAccount();
+  else if (v === "absence-analysis") renderAbsence(c, { esc, toast, setTitle, openModal, closeModal, confirmBox, promptBox, officialHead, fmtHijri, year: DEFAULT_YEAR, newReport: (r) => { if (canWrite()) reportEditor(r); } });
   else if (v === "admin") { c.innerHTML = `<div class="empty"><div class="spinner dark" style="margin:auto"></div></div>`; viewAdmin().then((h) => { if (state.view === "admin") c.innerHTML = h; }); }
   window.scrollTo(0, 0);
 }
@@ -738,6 +741,7 @@ function viewSection() {
     <div class="toolbar">
       <button class="btn" data-action="upload">⬆️ رفع ملفات</button>
       ${isReports ? `<button class="btn btn-navy" data-action="new-report">✍️ كتابة تقرير</button>` : ""}
+      ${sec.id === "absence" ? `<button class="btn btn-gold" data-action="go" data-view="absence-analysis">📈 تحليل الغياب من نور</button>` : ""}
       <button class="btn btn-outline" data-action="new-folder">📁 مجلد جديد</button>
     </div>
     <div class="toolbar">${filterBar(isReports)}</div>
