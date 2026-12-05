@@ -91,3 +91,23 @@ test("12) الحساب الموقوف لا يرفع ملفات جديدة، وم
   await assertFails(setDoc(doc(sara().firestore(), "users/sara/files/z"), FILE("sara", "z")));
   await assertSucceeds(getDocs(collection(sara().firestore(), "users/sara/files")));
 });
+
+// ---------- حقيبة كنترول الاختبارات ----------
+const CONTROL = { title: "اختبارات نهاية الفصل", year: "1448", term: "1", status: "open", payload: "{}", schema: 1, closedAt: null, createdAt: 1, updatedAt: 1 };
+test("13) حقيبة الكنترول: صاحبة الحساب تنشئ وتعدّل ملف الفصل", async () => {
+  const db = noura().firestore();
+  await assertSucceeds(setDoc(doc(db, "users/noura/control/t1"), CONTROL));
+  await assertSucceeds(updateDoc(doc(db, "users/noura/control/t1"), { payload: '{"students":[]}', status: "closed", closedAt: Date.now() }));
+  await assertSucceeds(getDoc(doc(db, "users/noura/control/t1")));
+});
+test("14) حقيبة الكنترول: لا تراها إدارية أخرى ولا المشرفة", async () => {
+  await assertFails(getDoc(doc(sara().firestore(), "users/noura/control/t1")));
+  await assertFails(getDocs(collection(boss().firestore(), "users/noura/control")));
+  await assertFails(setDoc(doc(sara().firestore(), "users/noura/control/x"), CONTROL));
+});
+test("15) حقيبة الكنترول: رفض البيانات غير الصالحة", async () => {
+  const db = noura().firestore();
+  await assertFails(setDoc(doc(db, "users/noura/control/t2"), { ...CONTROL, term: "4" }));
+  await assertFails(setDoc(doc(db, "users/noura/control/t3"), { ...CONTROL, status: "hacked" }));
+  await assertFails(setDoc(doc(db, "users/noura/control/t4"), { ...CONTROL, role: "admin" }));
+});

@@ -152,6 +152,20 @@ export async function createFirebaseStore(config) {
     },
     async deleteReport(uid, id) { await F.deleteDoc(F.doc(db, "users", uid, "reports", id)); },
 
+    // ---------- حقيبة كنترول الاختبارات (ملف لكل فصل دراسي) ----------
+    async listControl(uid) {
+      const snap = await F.getDocs(sub(uid, "control"));
+      return snap.docs.map((d) => norm(toObj(d)));
+    },
+    async createControl(uid, data) {
+      const ref = await F.addDoc(sub(uid, "control"), { ...data, createdAt: F.serverTimestamp(), updatedAt: F.serverTimestamp() });
+      return { id: ref.id, ...data, createdAt: Date.now(), updatedAt: Date.now() };
+    },
+    async updateControl(uid, id, data) {
+      await F.updateDoc(F.doc(db, "users", uid, "control", id), { ...data, updatedAt: F.serverTimestamp() });
+    },
+    async deleteControl(uid, id) { await F.deleteDoc(F.doc(db, "users", uid, "control", id)); },
+
     // ---------- لوحة المشرفة ----------
     async listUsers() {
       const snap = await F.getDocs(F.collection(db, "users"));
