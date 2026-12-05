@@ -1,6 +1,7 @@
 // ===== مكتبي الإداري الرقمي — منطق التطبيق =====
 import { createDemoStore } from "./store-demo.js";
 import { renderAbsence } from "./absence.js?v=20261203a";
+import { renderControl, flushControl, resetControl } from "./control.js?v=20261205a";
 
 // ---------------- الثوابت ----------------
 const SECTIONS = [
@@ -348,6 +349,8 @@ const SECTIONS = [
     ] },
 ];
 SECTIONS.find((s) => s.id === "reports").reports = true;
+// قسم حقيبة كنترول الاختبارات: له شاشة خاصة (view: control)، ويُستخدم هنا لتصنيف محاضره ومرفقاته في الأرشيف والبحث
+SECTIONS.push({ id: "control", group: "control", reports: true, noType: true, name: "حقيبة أعمال كنترول الاختبارات", short: "كنترول الاختبارات", ico: "🗃️", signLines: ["رئيسة لجنة الكنترول", "مديرة المدرسة"] });
 const MAIN_SECTIONS = SECTIONS.filter((s) => !s.group);
 const ADMIN_SECTIONS = SECTIONS.filter((s) => s.group === "admin");
 const SPECIALIST_SECTIONS = SECTIONS.filter((s) => s.group === "specialist");
@@ -505,6 +508,7 @@ async function boot() {
     return;
   }
   state.store.onAuth(async (user) => {
+    if ((state.user && state.user.uid) !== (user && user.uid)) resetControl();
     state.user = user;
     if (!user) { state.profile = null; $("#splash").hidden = true; app.hidden = false; renderAuth("login"); return; }
     try {
@@ -609,6 +613,8 @@ function renderShell() {
       <div class="brand"><div class="brand-icon">📁</div><div><div class="brand-name">مكتبي الإداري الرقمي</div><div class="brand-sub">${state.store.mode === "demo" ? "وضع تجريبي" : "مساحة عمل خاصة"}</div></div></div>
       <nav class="nav">
         ${navBtn("home", "🏠", "الرئيسية")}
+        <div class="nav-sep">الاختبارات</div>
+        ${navBtn("control", "🗃️", "حقيبة كنترول الاختبارات")}
         <div class="nav-sep">الأقسام</div>
         ${MAIN_SECTIONS.map((s) => navBtn("sec:" + s.id, s.ico, s.short || s.name)).join("")}
         <div class="nav-sep">التقارير المتخصصة</div>
@@ -660,6 +666,11 @@ function renderView() {
   else if (v === "trash") c.innerHTML = viewTrash();
   else if (v === "backup") c.innerHTML = viewBackup();
   else if (v === "account") c.innerHTML = viewAccount();
+  else if (v === "control") renderControl(c, {
+    esc, toast, setTitle, openModal, closeModal, confirmBox, promptBox, officialHead, fmtHijri, fmtDate, arErr, saveBlob, printHeader, fileRow, reportRow,
+    canWrite: () => canWrite(), store: () => state.store, uid: () => state.user.uid, reports: () => state.reports, files: () => state.files,
+    year: DEFAULT_YEAR, years: YEARS, newReport: (r) => { if (canWrite()) reportEditor(r); },
+  });
   else if (v === "absence-analysis") renderAbsence(c, { esc, toast, setTitle, openModal, closeModal, confirmBox, promptBox, officialHead, fmtHijri, year: DEFAULT_YEAR, newReport: (r) => { if (canWrite()) reportEditor(r); } });
   else if (v === "admin") { c.innerHTML = `<div class="empty"><div class="spinner dark" style="margin:auto"></div></div>`; viewAdmin().then((h) => { if (state.view === "admin") c.innerHTML = h; }); }
   window.scrollTo(0, 0);
@@ -684,6 +695,7 @@ function viewHome() {
       <div class="stat"><div class="stat-num">${yearCount}</div><div class="stat-label">ملفات هذا العام</div></div>
       <div class="stat"><div class="stat-label">المساحة المستخدمة</div><div style="font-weight:800">${fmtSize(used)} من ${fmtSize(pi.maxStorage)}</div><div class="progress"><span style="width:${pct}%"></span></div></div>
     </div>
+    <button class="card ct-home" data-action="go" data-view="control"><span class="ico">🗃️</span><span><b>حقيبة أعمال كنترول الاختبارات</b><br><span class="hint">تخطيط ← تنفيذ ← تصحيح ورصد ← إغلاق وأرشفة، مع لوحة تحكم ومحاضر تُعبّأ تلقائياً</span></span><span class="ct-home-go">فتح ‹</span></button>
     <div class="section-title">أقسام مكتبي</div>
     <div class="tiles">
       ${MAIN_SECTIONS.map(tile).join("")}
@@ -942,18 +954,19 @@ async function viewAdmin() {
 }
 
 // ---------------- رفع الملفات ----------------
-function openUpload() {
+function openUpload(o = {}) {
   if (!canWrite()) return;
   const pi = planInfo();
-  const sec = state.section;
-  const folders = state.folders.filter((f) => f.section === sec);
+  const sec = o.sec || state.section;
+  const fixedFolder = o.folder || ""; // وجهة ثابتة (مثل ملف فصل في حقيبة الكنترول)
+  const folders = fixedFolder ? [] : state.folders.filter((f) => f.section === sec);
   openModal(`<h3>⬆️ رفع ملفات إلى «${esc(sectionName(sec))}»</h3>
     <label class="dropzone" id="dz"><div class="ico">📤</div><div><b>اضغطي هنا لاختيار الملفات</b><br><span class="hint">أو اسحبيها وأفلتيها — PDF، Word، Excel، صور — حتى ${fmtSize(pi.maxFile)} للملف</span></div>
       <input type="file" id="up-input" multiple accept="${ACCEPT}" hidden></label>
     <div id="up-list"></div>
     <div class="grid-2">
-      <div class="field"><label>العام الدراسي</label><select class="input" id="up-year">${YEARS.map((y) => `<option ${y === DEFAULT_YEAR ? "selected" : ""} value="${y}">${y}هـ</option>`).join("")}</select></div>
-      <div class="field"><label>المجلد</label><select class="input" id="up-folder"><option value="">— بدون مجلد —</option>${folders.map((f) => `<option value="${f.id}" ${f.id === state.folderId ? "selected" : ""}>${esc(folderChain(f.id).map((x) => x.name).join(" ‹ "))}</option>`).join("")}</select></div></div>
+      <div class="field"><label>العام الدراسي</label><select class="input" id="up-year">${YEARS.map((y) => `<option ${y === (o.year || DEFAULT_YEAR) ? "selected" : ""} value="${y}">${y}هـ</option>`).join("")}</select></div>
+      ${fixedFolder ? "" : `<div class="field"><label>المجلد</label><select class="input" id="up-folder"><option value="">— بدون مجلد —</option>${folders.map((f) => `<option value="${f.id}" ${f.id === state.folderId ? "selected" : ""}>${esc(folderChain(f.id).map((x) => x.name).join(" ‹ "))}</option>`).join("")}</select></div></div>`}
     <div class="field"><label>ملاحظة (اختياري)</label><input class="input" id="up-note" maxlength="300" placeholder="مثال: شاهد لمبادرة اليوم الوطني"></div>
     <div class="modal-actions"><button class="btn" id="up-go" disabled>رفع</button><button class="btn btn-ghost" data-close>إغلاق</button></div>`);
   let chosen = [];
@@ -978,7 +991,7 @@ function openUpload() {
     const total = chosen.reduce((s, f) => s + f.size, 0);
     if (usedBytes() + total > pi.maxStorage) { toast("المساحة المتاحة لا تكفي لهذه الملفات.", "err"); return; }
     go.disabled = true; go.textContent = "جارٍ الرفع…";
-    const meta = { section: sec, folderId: $("#up-folder").value || null, year: $("#up-year").value, note: $("#up-note").value.trim() };
+    const meta = { section: sec, folderId: fixedFolder || ($("#up-folder") || {}).value || null, year: $("#up-year").value, note: $("#up-note").value.trim() };
     let ok = 0;
     for (let i = 0; i < chosen.length; i++) {
       const row = $("#ui-" + i);
@@ -1132,7 +1145,7 @@ function reportEditor(r) {
   }
   buildBlocks();
   const saveHeader = () => { try { localStorage.setItem(HDR_KEY, JSON.stringify({ dept: $("#rp-dept").value.trim(), region: $("#rp-region").value.trim(), school: $("#rp-school").value.trim() })); } catch {} };
-  const collect = () => (syncBlocks(), saveHeader(), { title: $("#rp-title").value.trim(), rtype: $("#rp-type").value, date: $("#rp-date").value, year: $("#rp-year").value, school: $("#rp-school").value.trim(), content: $("#rp-content").value, section: secId, folderId: r.id ? r.folderId || null : state.folderId || null });
+  const collect = () => (syncBlocks(), saveHeader(), { title: $("#rp-title").value.trim(), rtype: $("#rp-type").value, date: $("#rp-date").value, year: $("#rp-year").value, school: $("#rp-school").value.trim(), content: $("#rp-content").value, section: secId, folderId: r.id ? r.folderId || null : r.folderId || state.folderId || null });
   const save = async () => {
     const d = collect();
     if (!d.title) { toast("اكتبي عنوان التقرير.", "err"); return null; }
@@ -1178,7 +1191,7 @@ function printReport(r) {
   const t = (sdef.tpls || []).find((x) => x.title === r.title) || {};
   const sl = t.signLines || sdef.signLines;
   const meta = sdef.tpls ? [] : [`التاريخ: ${esc(r.date || "")}`, r.date ? esc(fmtHijri(r.date)) : "", `العام الدراسي: ${esc(r.year || "")}هـ`];
-  const sub = sectionName(rSec(r)) + (sdef.tpls ? "" : " — تقرير " + (REPORT_TYPES[r.rtype] || "")) + (r.school && !printHeader().school ? " — " + r.school : "");
+  const sub = sectionName(rSec(r)) + (sdef.tpls || sdef.noType ? "" : " — تقرير " + (REPORT_TYPES[r.rtype] || "")) + (r.school && !printHeader().school ? " — " + r.school : "");
   const signs = sl
     ? sl.map((l) => `<div class="ps"><b>${esc(l)}</b><span>الاسم: ............................</span><span>التوقيع: ..................</span></div>`).join("")
     : `<div class="ps"><b>المساعدة الإدارية</b><span>${esc(p.name)}</span><span>التوقيع: ..................</span></div><div class="ps"><b>اعتماد قائدة المدرسة</b><span>الاسم: ............................</span><span>التوقيع: ..................</span></div>`;
@@ -1268,7 +1281,7 @@ const actions = {
     const sb = $("#sidebar"); if (sb) { sb.classList.remove("open"); $("#backdrop").hidden = true; }
     renderView();
   },
-  logout: async () => { if (await confirmBox("تسجيل الخروج", "هل تريدين تسجيل الخروج؟ ملفاتك محفوظة وستجدينها عند الدخول من أي جهاز.", "خروج")) await state.store.signOut(); },
+  logout: async () => { if (await confirmBox("تسجيل الخروج", "هل تريدين تسجيل الخروج؟ ملفاتك محفوظة وستجدينها عند الدخول من أي جهاز.", "خروج")) { await flushControl().catch(() => {}); await state.store.signOut(); } },
   upload: openUpload,
   recheck: async () => {
     const p = await state.store.ensureProfile(state.user);

@@ -12,7 +12,7 @@ export function createDemoStore() {
   let current = null;
   const listeners = new Set();
   const emit = () => listeners.forEach((cb) => cb(current));
-  const bucket = (uid) => (data[uid] ||= { files: {}, folders: {}, reports: {} });
+  const bucket = (uid) => (data[uid] ||= { files: {}, folders: {}, reports: {}, control: {} });
 
   // حساب مشرفة جاهز للتجربة
   const adminUid = "demo-admin";
@@ -110,6 +110,15 @@ export function createDemoStore() {
       bucket(uid).reports[r.id] = r; return { ...r };
     },
     async deleteReport(uid, rid) { guard(uid); delete bucket(uid).reports[rid]; },
+
+    async listControl(uid) { guard(uid); await wait(60); return Object.values(bucket(uid).control).map((c) => ({ ...c })); },
+    async createControl(uid, d) {
+      guard(uid);
+      if (users[uid]?.status !== "active") throw err("permission-denied", "الحساب غير مفعّل");
+      const c = { id: id(), ...d, createdAt: Date.now(), updatedAt: Date.now() }; bucket(uid).control[c.id] = c; return { ...c };
+    },
+    async updateControl(uid, cid, d) { guard(uid); await wait(80); Object.assign(bucket(uid).control[cid], d, { updatedAt: Date.now() }); },
+    async deleteControl(uid, cid) { guard(uid); delete bucket(uid).control[cid]; },
 
     async listUsers() { guardAdmin(); return Object.entries(users).map(([uid, u]) => ({ uid, ...u })); },
     async adminUpdateUser(uid, d) { guardAdmin(); Object.assign(users[uid], d); },
